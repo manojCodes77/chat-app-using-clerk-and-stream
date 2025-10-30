@@ -320,6 +320,7 @@ export default function Forums() {
                           <div className="flex items-start gap-2 flex-wrap">
                             <Link
                               href={`/forum/${topic.id}`}
+                              
                               className="text-xl font-semibold hover:text-primary transition-colors group-hover:underline"
                             >
                               {topic.title}

@@ -3,7 +3,7 @@
 import React, { useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { SignInButton, SignedIn, SignedOut, UserButton } from '@clerk/nextjs'
+import { SignInButton, SignedIn, SignedOut, UserButton , useUser } from '@clerk/nextjs'
 import { Menu, X, Search, Home, Info, Mail, FileText, Sparkles } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
@@ -15,6 +15,8 @@ const navItems = [
 ]
 
 const Navbar = () => {
+  const user=useUser();
+  console.log(user.user?.id);  
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const pathname = usePathname()
 
