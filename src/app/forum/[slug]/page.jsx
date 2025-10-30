@@ -1,5 +1,6 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
+import { useState, useEffect, use } from "react";
 // import type { User, Channel as StreamChannel } from "stream-chat";
 // import type { ChannelData } from "stream-chat";
 import {
@@ -33,7 +34,7 @@ const user = {
 //   // add any other custom metadata fields you want here
 // };
 
-const App = () => {
+const App = ({params}) => {
   const [channel, setChannel] = useState();
   const client = useCreateChatClient({
     apiKey,
@@ -41,13 +42,16 @@ const App = () => {
     userData: user,
   });
 
+  const router = useRouter();
+  const slug = use(params);
+
   useEffect(() => {
     if (!client) return;
 
     let mounted = true;
     const setup = async () => {
       try {
-        const ch = client.channel("messaging", "custom_channel_id", {
+        const ch = client.channel("messaging", slug.slug, {
           image: "https://getstream.io/random_png/?name=react",
           name: "Talk about React",
           members: [userId],
