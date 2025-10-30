@@ -32,7 +32,7 @@ const Navbar = () => {
               <Sparkles className="h-5 w-5" />
             </div>
             <span className="text-xl font-bold text-gradient">
-              YourBrand
+              AaoMilo
             </span>
           </Link>
 
@@ -87,7 +87,7 @@ const Navbar = () => {
               </SignedOut>
               <SignedIn>
                 <div className="rounded-full ring-2 ring-primary/20 ring-offset-2 ring-offset-background transition-all hover:ring-primary/40">
-                  <UserButton 
+                  <UserButton
                     afterSignOutUrl="/"
                     appearance={{
                       elements: {
@@ -145,7 +145,7 @@ const Navbar = () => {
                   </Link>
                 )
               })}
-              
+
               {/* Mobile Search */}
               <button className="flex w-full items-center gap-3 rounded-lg px-4 py-3 text-base font-medium text-muted-foreground transition-all duration-200 hover:bg-accent/50 hover:text-accent-foreground active:scale-95">
                 <Search className="h-5 w-5" />
@@ -164,7 +164,7 @@ const Navbar = () => {
                 <SignedIn>
                   <div className="flex items-center gap-3 rounded-lg bg-accent/50 px-4 py-3">
                     <div className="rounded-full ring-2 ring-primary/20">
-                      <UserButton 
+                      <UserButton
                         afterSignOutUrl="/"
                         appearance={{
                           elements: {
